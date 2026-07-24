@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Sentiment Analysis App</h1>
+        <form method="POST">
+            {% if error %}
+            <p style="color: red;">
+                {{error}}
+            </p>
+            {% endif %}
+            <textarea name="user_text" rows="6" cols="50"
+                placeholder="Enter your sentence here...">{{ user_text }}</textarea>
+            <br><br>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if sentiment %}
+        <div class="result">
+            <h2>The sentiment is:
+                <span style="color: {{ color }};"> {{ sentiment }} </span>
+            </h2>
+            <p><strong>Polarity:</strong> {{ polarity }}</p>
+            <p><strong>Subjectivity:</strong> {{ subjectivity }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
